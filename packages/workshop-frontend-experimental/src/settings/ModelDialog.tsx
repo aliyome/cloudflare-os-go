@@ -40,6 +40,7 @@ const KEY_PLACEHOLDER: Record<AiModelProvider, string> = {
   google: 'AIza…',
   cloudflare: 'API token',
   ollama: 'Optional',
+  'opencode-go': 'OpenCode API key',
   'cloudflare-auto-router': '',
 }
 

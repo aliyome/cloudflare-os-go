@@ -16,7 +16,7 @@ const QUICK_MODEL_ID = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 
 /**
  * Providers AI Gateway serves: the ones gatewayNativeModel() in ai-models.ts has a route for.
- * Ollama has none, so a model added under it could never run.
+ * Ollama and OpenCode Go have none, so a model added under either could never run.
  */
 const GATEWAY_PROVIDERS: ReadonlySet<string> = new Set<AiModelProvider>([
   "anthropic", "openai", "google", "cloudflare", "cloudflare-auto-router",
@@ -237,6 +237,9 @@ export class GatewayModels {
         .some(provider => AUTO_ROUTER_PROVIDER_NAMES[provider as AiModelProvider] !== undefined);
     for (let provider of this.#providerOrder) {
       if (!this.providers.has(provider)) continue;
+      // The environment may list a provider the gateway doesn't serve; its catalog would offer
+      // models no request here could run.
+      if (!GATEWAY_PROVIDERS.has(provider)) continue;
       if (provider === "cloudflare-auto-router" && !routable) continue;
       for (let [id, model] of Object.entries(SUGGESTED_MODELS[provider])) {
         add({ provider, id, name: model.name,

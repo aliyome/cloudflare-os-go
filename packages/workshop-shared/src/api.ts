@@ -3713,7 +3713,8 @@ export type CloudflareAccountOption = {
  * model behind each request (see AUTO_ROUTER_MODEL_ID); it exists only inside a gateway.
  */
 export type AiModelProvider =
-    "openai" | "anthropic" | "google" | "cloudflare" | "ollama" | "cloudflare-auto-router";
+    "openai" | "anthropic" | "google" | "cloudflare" | "ollama" | "opencode-go" |
+    "cloudflare-auto-router";
 
 /** The model ID of AI Gateway's Auto Router, the one model of "cloudflare-auto-router". */
 export const AUTO_ROUTER_MODEL_ID = "cloudflare/auto";
@@ -4216,6 +4217,20 @@ const SUGGESTED_MODEL_CATALOG = {
     "gemini-3.6-flash": {name: "Gemini 3.6 Flash", contextWindow: 1048576, hidden: true},
   },
   "ollama": {
+  },
+  "opencode-go": {
+    "deepseek-v4.1-flash": {
+      name: "DeepSeek V4.1 Flash", contextWindow: 1000000, outputLimit: 384000,
+    },
+    "kimi-k3": {
+      name: "Kimi K3", contextWindow: 1048576, outputLimit: 131072,
+    },
+    "qwen3.8-max": {
+      name: "Qwen 3.8 Max", contextWindow: 1000000, outputLimit: 131072,
+    },
+    "grok-4.7": {
+      name: "Grok 4.7", contextWindow: 500000, outputLimit: 500000,
+    },
   },
 } satisfies Record<AiModelProvider, Record<string, SuggestedModel>>;
 
