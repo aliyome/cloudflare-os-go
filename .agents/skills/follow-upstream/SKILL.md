@@ -13,9 +13,11 @@ git のリモートブランチの cloudflare は cloudflare/cloudflare-os を�
 - aliyome/cloudflare-os-go の修正は rebase して cloudflare/cloudflare-os のコミットの後に積む
 - コンフリクトしたら修正して解決する
   - ただし、修正方法が自明ではない場合はユーザーに修正案を提案して許可を求める
+- `git push --force-with-lease` で origin に push する
 
 完了条件:
 
 - cloudflare/cloudflare-os のコミットがすべて取り込まれる
 - aliyome/cloudflare-os-go に対するコミットは cloudflare/cloudflare-os のコミットの後に積まれる
+- aliyome/cloudflare-os-go の origin とローカルが同期されている
 
